@@ -17,12 +17,14 @@ export function UploadZone() {
     e.preventDefault();
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       setFile(e.dataTransfer.files[0]);
+      setError(null);
     }
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setFile(e.target.files[0]);
+      setError(null);
     }
   };
 
@@ -47,7 +49,13 @@ export function UploadZone() {
       router.push('/analysis');
     } catch (err: any) {
       clearDataset();
-      setError(err.response?.data?.detail || err.message || 'Upload failed');
+      if (!err.response) {
+        setError(
+          'Unable to reach the backend API. If the Render server was sleeping, please wait ~30–60 seconds and try again.'
+        );
+      } else {
+        setError(err.response?.data?.detail || err.message || 'Upload failed');
+      }
     } finally {
       setIsUploading(false);
     }

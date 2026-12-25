@@ -1,9 +1,15 @@
 import axios from 'axios';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
+const DEFAULT_API_BASE =
+  process.env.NODE_ENV === 'production'
+    ? 'https://autonomous-ai-data-analysts.onrender.com/api/v1'
+    : 'http://localhost:8000/api/v1';
+
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || DEFAULT_API_BASE;
 
 export const apiClient = axios.create({
   baseURL: API_BASE,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
   },
